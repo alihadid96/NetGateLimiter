@@ -6,6 +6,7 @@
     <Nullable>enable</Nullable>
     <Platforms>x64</Platforms>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <AssemblyName>NetGateLimiter.Core</AssemblyName>
     <RootNamespace>NetGateLimiter.Core</RootNamespace>
   </PropertyGroup>
