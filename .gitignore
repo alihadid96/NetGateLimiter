@@ -1,0 +1,15 @@
+# Build output
+bin/
+obj/
+publish/
+installer/Output/
+
+# WinDivert binaries (fetched at build time — see third_party/windivert/PLACEHOLDER.txt)
+third_party/windivert/*.dll
+third_party/windivert/*.sys
+
+# IDE / OS
+.vs/
+*.user
+.DS_Store
+Thumbs.db

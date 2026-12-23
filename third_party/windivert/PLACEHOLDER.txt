@@ -1,0 +1,10 @@
+Drop the WinDivert 2.2 x64 files here before building:
+
+    WinDivert.dll
+    WinDivert64.sys
+
+Download: https://reqrypt.org/windivert.html  (use the x64 folder from the zip)
+
+These are NOT bundled in this project because WinDivert is distributed under its
+own license and its driver (.sys) is code-signed by its author — that signature
+is what lets it load on stock Windows 10/11. Keep the files as shipped.
