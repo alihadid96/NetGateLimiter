@@ -54,8 +54,19 @@ jobs:
       - name: Build installer (Inno Setup)
         shell: pwsh
         run: |
-          choco install innosetup --no-progress -y
-          & "$($env:ProgramFiles)\Inno Setup 6\ISCC.exe" installer\setup.iss
+          # Inno Setup 6 is preinstalled on windows-latest; fall back to choco if not.
+          $candidates = @(
+            "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+            "$env:ProgramFiles\Inno Setup 6\ISCC.exe"
+          )
+          $iscc = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) {
+            choco install innosetup --no-progress -y
+            $iscc = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          }
+          if (-not $iscc) { throw "ISCC.exe not found." }
+          Write-Host "Using $iscc"
+          & $iscc installer\setup.iss
           if (-not (Test-Path "installer\Output\NetGateLimiter-Setup.exe")) {
             throw "Installer was not produced."
           }
